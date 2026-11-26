@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type {Cars} from '../types'
-import { useEffect } from 'react';
+//import { useEffect } from 'react';
+import {Link} from 'react-router-dom'
 
-
-const baseURL = "https://6afe68633a0e70bc8d536f47.mockapi.io/categorycar";
+// const baseURL = "https://6afe68633a0e70bc8d536f47.mockapi.io/categorycar";
 const Catagory = ({car}:{ car:Cars[]}) => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
@@ -11,20 +11,20 @@ const Catagory = ({car}:{ car:Cars[]}) => {
 
   const startIndex = (currentPage - 1)*itemsPerPage;
   const currentCar = car.slice(startIndex, startIndex + itemsPerPage)
-  const [carItems, setCarItem] = useState<Cars[]>([]);
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await fetch(baseURL);
-        const data = await res.json();
-        setCarItem(data);
-        console.log("Data:", data);
-      } catch (err){
-        console.log(err);
-      }
-    }
-    fetchData();
-  }, []);
+  // const [carItems, setCarItem] = useState<Cars[]>([]);
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       const res = await fetch(baseURL);
+  //       const data = await res.json();
+  //       setCarItem(data);
+  //       console.log("Data:", data);
+  //     } catch (err){
+  //       console.log(err);
+  //     }
+  //   }
+  //   fetchData();
+  // }, []);
 
     return (
         <div className="car_categories relative w-full h-250.5 !box-content max-w-[1240px] mx-auto pt-[120px] pb-[80px] px-[32px]">
@@ -42,18 +42,17 @@ const Catagory = ({car}:{ car:Cars[]}) => {
               </select>
             </div>
           </div>
-         { carItems.length > 0 ? (
           <div className="car_cat_frame grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-[24px] w-full h-[789px]">
-            {carItems.map((c)=>(
-            <a key={c.id} href="#" className="car_categories_info underline-none block p-[10px] w-[377px] h-[363px] rounded-[32px] text-inherit shadow-[0_1px_0_rgba(0,0,0,0.04),0_30px_50px_-34px_rgba(0,0,0,0.25)] ">
+            {currentCar.map((c)=>(
+            <Link to="/detail" key={c.id} className="car_categories_info underline-none block p-[10px] w-[377px] h-[363px] rounded-[32px] text-inherit shadow-[0_1px_0_rgba(0,0,0,0.04),0_30px_50px_-34px_rgba(0,0,0,0.25)] ">
               <div className="car_cat_frame relative h-60 rounded-3xl overflow-hidden "
               style={{
                 background: c.bg,
 
               }}
               >
-                <img src = {c.avatar}/>
-                {/* <svg
+                {/* <img src = {c.avatar}/> */}
+                <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 320 240"
                   width="100%"
@@ -83,7 +82,7 @@ const Catagory = ({car}:{ car:Cars[]}) => {
 
                   <circle cx="218" cy="176" r="14" fill="#101012" />
                   <circle cx="218" cy="176" r="6" fill="#8A8F98" />
-                </svg> */}
+                </svg>
                 <span className="car_tag absolute top-[14px] left-[14px] py-[5px] px-[12px] rounded-[999px] bg-black/[0.72] text-white text-[12px] font-medium">
                   {c.tag}
                 </span>
@@ -114,12 +113,9 @@ const Catagory = ({car}:{ car:Cars[]}) => {
                   </svg>
                 </span>
               </div>
-            </a>
+            </Link>
             ))}
           </div>
-         ) : (
-            <p>Loading data...</p>
-          )}
           
           <nav className="Pagination flex justify-center items-center gap-2 mt-14">
             <button

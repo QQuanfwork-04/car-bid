@@ -1,12 +1,13 @@
+import { Link } from 'react-router-dom';
 const Register = () => {
   return (
     <div className="w-full h-fit min-h-screen flex items-center justify-center relative overflow-hidden text-white">
       <img
         src="/src/assets/pexels-aboodi-18435520.jpg"
-        className="w-full absolute h-full object-cover inset-0 mask-[linear-gradient(to_bottom,black_30%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_30%,transparent_100%)]"
+        className="w-full absolute h-full object-cover brightness-50 inset-0 mask-[linear-gradient(to_bottom,black_30%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_30%,transparent_100%)]"
 
       />
-      <div className="w-225 h-fit relative border-2 bg-linear-to-br from-gray-500 via-gray-600 to-gray-500">
+      <div className="w-225 h-fit relative bg-black/30">
       <h3 className="text-white!">Create your CarBid Account Now !!</h3>
       <p>
         <i>
@@ -20,7 +21,7 @@ const Register = () => {
           <input
             type="text"
             id="fullName"
-            className="fullname border-2  bg-linear-to-br  from-blue-100 via-fuchsia-100 to-pink-300 border-slate-300 hover:from-blue-100 hover:via-fuchsia-200 hover:to-pink-400 py-2 px-3.5 rounded-2xl"
+            className="fullname border-2  bg-linear-to-br from-slate-900/60 via-slate-800/45 to-slate-950/65  hover:bg-black/50 py-2 px-3.5 rounded-2xl"
             placeholder="Input your fullname"
             required
           />
@@ -30,7 +31,7 @@ const Register = () => {
           <input
             type="email"
             id="email"
-            className="email border-2 border-black py-2 px-3.5 rounded-2xl"
+            className="email border-2  bg-linear-to-br from-slate-900/60 via-slate-800/45 to-slate-950/65  hover:bg-black/50 py-2 px-3.5 rounded-2xl "
             placeholder="Input your email"
             required
           />
@@ -43,7 +44,7 @@ const Register = () => {
             inputMode="numeric"
             pattern="[0-9]{10,11}"
             maxLength= {11}
-            className="email border-2 border-black py-2 px-3.5 rounded-2xl"
+            className="border-2  bg-linear-to-br from-slate-900/60 via-slate-800/45 to-slate-950/65  hover:bg-black/50 py-2 px-3.5 rounded-2xl"
             placeholder="0123456789"
             required
           />
@@ -54,7 +55,7 @@ const Register = () => {
           <input
             type="password"
             id="password"
-            className="password border-2 border-black py-2 px-3.5 rounded-2xl"
+            className="password border-2  bg-linear-to-br from-slate-900/60 via-slate-800/45 to-slate-950/65  hover:bg-black/50 py-2 px-3.5 rounded-2xl"
             placeholder="Input your password"
             required
           />
@@ -64,7 +65,7 @@ const Register = () => {
           <input
             type="password"
             id="password"
-            className="password border-2 border-black py-2 px-3.5 rounded-2xl"
+            className="password border-2 bg-linear-to-br from-slate-900/60 via-slate-800/45 to-slate-950/65  hover:bg-black/50 py-2 px-3.5 rounded-2xl"
             placeholder="Input your password"
             required
           />
@@ -74,10 +75,10 @@ const Register = () => {
         </button>
         <p>
           Already have account,{" "}
-          <a href="#" className="text-black hover:text-blue-500">
+          <Link to='/login' className="text-black hover:text-blue-500">
             {" "}
             Sign In{" "}
-          </a>
+          </Link>
         </p>
         <br></br>
       </form>

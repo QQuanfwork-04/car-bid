@@ -1,10 +1,13 @@
 // import { useState } from 'react'
+import { BrowserRouter, Routes, Route} from "react-router-dom";
 import "./App.css";
 // import Header from "./source/Header";
 // import Body from "./source/BodyMain";
-// import AuthLogin from "./source/AuthLogin";
+
 import AuthRegister from "./source/AuthRegister";
 import axios from "axios";
+import AuthLogin from "./source/AuthLogin";
+import Home from "./source/Home";
 // import { useEffect, useState } from "react";
 // import { heroCards, strips, carsList } from "./constant";
 
@@ -148,7 +151,7 @@ function App() {
 //     // const { heroCards, strips, carsList } = constants;
 
   return (
-    <>
+    <BrowserRouter>
       {/* {data.length > 0 ? (
         <div>
           <h1>API Data</h1>
@@ -225,11 +228,13 @@ function App() {
       ) : (
         <p>Loading data...</p>
       )} */}
-      {/* <Header />
-      <Body heroCard={heroCards} strips={strips} cars={carsList} /> */}
-      {/* <AuthLogin/> */}
-      <AuthRegister/>
-    </>
+      
+      <Routes>
+        <Route path="/Home" element={<Home />}/>
+        <Route path="/login" element={<AuthLogin />}/>
+        <Route path="/register" element={<AuthRegister/>}/>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
