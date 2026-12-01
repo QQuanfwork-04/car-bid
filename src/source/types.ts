@@ -27,6 +27,7 @@ export interface Cars{
   body: string;
   bg: string;
   avatar: string;
+  brand: string;
 }
 export type HeroCards = HeroCard[];
 export type StripsList = Strips[];

@@ -1,18 +1,18 @@
 // import { useState } from 'react'
-import { BrowserRouter, Routes, Route} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
 import "./App.css";
-// import Header from "./source/Header";
-// import Body from "./source/BodyMain";
-
 import AuthRegister from "./source/AuthRegister";
 import axios from "axios";
 import AuthLogin from "./source/AuthLogin";
 import Home from "./source/Home";
+import Detail from "./source/Detail";
+import Profile from "./source/Profile";
+import Post from "./source/Post";
 // import { useEffect, useState } from "react";
 // import { heroCards, strips, carsList } from "./constant";
 
 const api = axios.create({
-  baseURL: "https://6afe68633a0e70bc8d536f47.mockapi.io/car",
+  baseURL: "http://localhost:4000/api",
   timeout: 5000,
 }); //Tao instance axios voi baseURL va timeout
     //baseUrl dung de gui request den API, timeout la thoi gian cho phep cho request tra ve ket qua
@@ -49,7 +49,7 @@ api.interceptors.response.use(
         localStorage.setItem("access_token", response.data.access_token);
         originalRequest.headers.Authorization = `Bearer ${response.data.access_token}`;
         return api(originalRequest);
-      } catch (error) {
+      } catch {
         localStorage.clear();
         window.location.reload(); // Optionally redirect to login page
       }
@@ -68,6 +68,13 @@ api.interceptors.response.use(
 //_retry la mot thuoc tinh tu tao ra de danh dau request da duoc retry hay chua, de tranh viec lap lai viec thu refresh token nhieu lan
 //_retry co san trong axios, neu khong co thi ta co the tu tao ra nhu tren, de danh dau request da duoc retry hay chua
 function App() {
+  function ProtectRoute({children}:any){
+    const token = localStorage.getItem("carbid_token");
+    if(!token){
+      return <Navigate replace to="/login" />;
+    }
+    return children;
+  }
 //   type UserApi = {
 //     id: string;
 //     name: string;
@@ -230,7 +237,24 @@ function App() {
       )} */}
       
       <Routes>
-        <Route path="/Home" element={<Home />}/>
+      
+        <Route path="/" element={
+          <ProtectRoute>
+          <Home />
+          </ProtectRoute>
+          }/>
+        <Route path="/detail" element={
+          <ProtectRoute>
+          <Detail />
+          </ProtectRoute>}/>
+        <Route path="/Profile" element ={
+          <ProtectRoute>
+          <Profile/>
+          </ProtectRoute>} />
+        <Route path="/Post" element ={
+          <ProtectRoute>
+          <Post/>
+          </ProtectRoute>} />
         <Route path="/login" element={<AuthLogin />}/>
         <Route path="/register" element={<AuthRegister/>}/>
       </Routes>

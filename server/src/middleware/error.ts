@@ -18,6 +18,7 @@ export const notFoundHandler: RequestHandler = (req, _res, next) => {
 };
 
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+  void _next;
   if (err instanceof AppError) {
     res.status(err.status).json({
       error: { code: err.code, message: err.message, ...(err.details !== undefined && { details: err.details }) },

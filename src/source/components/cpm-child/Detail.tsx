@@ -1,4 +1,8 @@
 const Detail = () => {
- return 
+ return (
+    <>
+    
+    </>
+ )
 }
 export default Detail;

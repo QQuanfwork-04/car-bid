@@ -44,7 +44,7 @@ const Catagory = ({car}:{ car:Cars[]}) => {
           </div>
           <div className="car_cat_frame grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-[24px] w-full h-[789px]">
             {currentCar.map((c)=>(
-            <Link to="/detail" key={c.id} className="car_categories_info underline-none block p-[10px] w-[377px] h-[363px] rounded-[32px] text-inherit shadow-[0_1px_0_rgba(0,0,0,0.04),0_30px_50px_-34px_rgba(0,0,0,0.25)] ">
+            <Link to="/detail" key={c.id} className="car_categories_info underline-none block p-[10px] w-[377px] h-full rounded-[32px] text-inherit shadow-[0_1px_0_rgba(0,0,0,0.04),0_30px_50px_-34px_rgba(0,0,0,0.25)] ">
               <div className="car_cat_frame relative h-60 rounded-3xl overflow-hidden "
               style={{
                 background: c.bg,

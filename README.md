@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# CarBid
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ứng dụng CarBid gồm frontend React/Vite và backend Express/MongoDB. Hướng dẫn dưới đây dành cho môi trường phát triển local trên Windows với PowerShell.
 
-Currently, two official plugins are available:
+## Chạy frontend và backend trên cùng máy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 1. Chuẩn bị MongoDB
 
-## React Compiler
+Cài Docker Desktop và khởi động MongoDB:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+docker run -d --name carbid-mongo -p 27017:27017 mongo:7
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Nếu container `carbid-mongo` đã tồn tại, khởi động lại bằng `docker start carbid-mongo`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Cấu hình và chạy backend
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Mở terminal tại thư mục gốc của repository:
 
+```powershell
+Set-Location server
+npm install
+Copy-Item .env.example .env
 ```
+
+Tạo secret riêng trên máy của bạn:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Mở `server/.env` bằng trình soạn thảo văn bản, thay giá trị `JWT_SECRET` bằng chuỗi vừa tạo rồi lưu. `JWT_SECRET` phải dài ít nhất 32 ký tự; nếu thiếu hoặc ngắn hơn, backend sẽ không khởi động. Không gửi secret qua chat hoặc commit file `.env` (file này đã được ignore).
+
+Sau khi MongoDB đã chạy và `.env` đã được cấu hình:
+
+```powershell
+npm run seed
+npm run dev
+```
+
+Backend chạy tại `http://localhost:4000`. Tài liệu API: `http://localhost:4000/api/docs`.
+
+### 3. Chạy frontend
+
+Giữ backend đang chạy. Mở terminal PowerShell khác tại thư mục gốc của repository:
+
+```powershell
+npm install
+npm run dev
+```
+
+Frontend chạy tại `http://localhost:5173`.
+
+## Tài liệu backend
+
+Xem [server/README.md](./server/README.md) để biết các lệnh backend, scripts và API.

@@ -3,22 +3,30 @@
 Backend cho CarBid: đăng ký / đăng nhập, danh sách xe có phân trang, offer và mua ngay.
 Express 5 + TypeScript + MongoDB (Mongoose). Thiết kế chi tiết: [`docs/superpowers/specs/2026-11-26-carbid-backend-design.md`](../docs/superpowers/specs/2026-11-26-carbid-backend-design.md).
 
-## Chạy local
+## Chạy backend local
 
-```bash
-# 1. MongoDB
-docker run -d --name carbid-mongo -p 27017:27017 mongo:7
+Hướng dẫn chạy cả frontend và backend trên Windows có tại [README gốc](../README.md). Các lệnh dưới đây giả sử MongoDB đang chạy trên `localhost:27017`.
 
-# 2. Cài đặt
-cd server
+```powershell
+Set-Location server
 npm install
-cp .env.example .env        # đổi JWT_SECRET thành chuỗi ngẫu nhiên ≥ 32 ký tự
+Copy-Item .env.example .env
+```
 
-# 3. Dữ liệu mẫu (5 user, 30 xe, 4 offer)
+Tạo secret riêng:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Thay giá trị `JWT_SECRET` trong `.env` bằng chuỗi vừa tạo. Secret phải dài ít nhất 32 ký tự; `.env` đã được ignore và không được commit hoặc chia sẻ.
+
+Sau đó chạy:
+
+```powershell
 npm run seed
 
-# 4. Chạy
-npm run dev                 # http://localhost:4000
+npm run dev
 ```
 
 Mở **Swagger UI: http://localhost:4000/api/docs**
