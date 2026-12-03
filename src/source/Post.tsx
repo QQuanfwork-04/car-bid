@@ -14,7 +14,7 @@ function Post() {
   const [location, setLocation] = useState({ city: "", state: "" });
   const [description, setDescription] = useState("");
   const [tag, setTag] = useState("offers_welcome");
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [selectedFiles, setSelectedFiles] = useState("http://example.com/default-image.jpg");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -37,7 +37,7 @@ function Post() {
         city: location.city,
         state: location.state,
       },
-      images: [selectedFiles.map((file) => file.name)],
+      images: [selectedFiles],
       description,
       tag: "offers_welcome",
     };
@@ -49,7 +49,7 @@ function Post() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ payload }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
 
@@ -67,6 +67,7 @@ function Post() {
       setSuccess("Đăng xe thành công");
       setBodyType("sedan");
       setTag("offers_welcome");
+      setSelectedFiles("http://example.com/default-image.jpg");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Không thể kết nối tới máy chủ",
@@ -79,7 +80,10 @@ function Post() {
   return (
     <div className="w-full h-full min-h-[700px] flex flex-col items-center">
       <h1>Post a Car</h1>
-      <form onSubmit={handlePost} className=" w-fit flex justify-center items-center flex-col gap-3 mt-4">
+      <form
+        onSubmit={handlePost}
+        className=" w-fit flex justify-center items-center flex-col gap-3 mt-4"
+      >
         {error && <p className="text-sm text-red-600">{error}</p>}
         {success && <p style={{ color: "green" }}>{success}</p>}
         <div className="flex flex-col gap-2 text-black items-start">
@@ -146,7 +150,11 @@ function Post() {
           </div>
           <div className="grid grid-cols-[120px_1fr] items-center w-full max-w-100 gap-2.5 ">
             <label>fuel: </label>
-            <select value={fuel} onChange={(e) => setFuel(e.target.value)} className="border border-gray-300 rounded-md p-1">
+            <select
+              value={fuel}
+              onChange={(e) => setFuel(e.target.value)}
+              className="border border-gray-300 rounded-md p-1"
+            >
               <option value="petrol">Petrol (Xăng)</option>
               <option value="diesel">Diesel (Dầu)</option>
               <option value="hybrid">Hybrid</option>
@@ -155,7 +163,11 @@ function Post() {
           </div>
           <div className="grid grid-cols-[120px_1fr] items-center w-full max-w-100 gap-2.5 ">
             <label>Tag: </label>
-            <select value={tag} onChange={(e) => setTag(e.target.value)} className="border border-gray-300 rounded-md p-1">
+            <select
+              value={tag}
+              onChange={(e) => setTag(e.target.value)}
+              className="border border-gray-300 rounded-md p-1"
+            >
               <option value="offers_welcome">Offers Welcome</option>
               <option value="negotiable">Negotiable</option>
               <option value="fixed_price">Fixed Price</option>
@@ -188,12 +200,14 @@ function Post() {
           <div className="grid grid-cols-[120px_1fr] items-center w-fit max-w-100 gap-2.5 ">
             <label>Images: </label>
             <input
-              type="file"
+              type="text"
               id="car_images"
               className="car_images cursor-pointer"
               multiple
               accept="image/*"
-              onChange={(e) => setSelectedFiles(Array.from(e.target.files || []))}
+              onChange={(e) =>
+                setSelectedFiles(e.target.value)
+              }
             />
           </div>
           <div className="grid grid-cols-[120px_1fr] items-center w-full max-w-100 gap-2.5 ">
@@ -234,19 +248,20 @@ function Post() {
             />
           </div>
         </div>
+        <div className="flex flex-col items-center justify-center gap-2">
+          <button
+            className="mt-2 w-30 h-11.25 border rounded-3xl bg-violet-400 duration-300 ease-out hover:bg-violet-500 text-white font-bold cursor-pointer hover:[text-shadow:1px_1px_2px_black,0_0_25px_blue,0_0_5px_darkblue]"
+            type="submit"
+            disabled={loading}
+          >
+            ADD
+          </button>
+          <Link to="/Profile" className="text-black hover:text-blue-500">
+            {" "}
+            Back to Profile{" "}
+          </Link>
+        </div>
       </form>
-      <div className="flex flex-col items-center justify-center gap-2">
-        <button
-        className="mt-2 w-30 h-11.25 border rounded-3xl bg-violet-400 duration-300 ease-out hover:bg-violet-500 text-white font-bold cursor-pointer hover:[text-shadow:1px_1px_2px_black,0_0_25px_blue,0_0_5px_darkblue]" 
-        type="submit" 
-        disabled={loading}>
-          ADD
-        </button>
-        <Link to="/Profile" className="text-black hover:text-blue-500">
-          {" "}
-          Back to Profile{" "}
-        </Link>
-      </div>
     </div>
   );
 }

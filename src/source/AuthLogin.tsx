@@ -1,13 +1,13 @@
 import { Link, useNavigate} from "react-router-dom";
-import { useState, type FormEvent } from "react";
-function Login() {
+import { useState, type FormEvent, useEffect} from "react";
+function Login({ onChangeToken }: { onChangeToken: (token: string | null) => void }) {
   const API_BASE_URL = "http://127.0.0.1:4000"
  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
+  
   
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -33,9 +33,12 @@ function Login() {
       }
       if(data.token) {
         localStorage.setItem("carbid_token", data.token);
+        console.log("Fetched pagination data:", data.pagination);
+        onChangeToken(data.token);
       }
-      navigate("/");
+      navigate("/" , { replace: true });
     }
+    
     catch (error){
       setError(
         error instanceof Error ? error.message: "Not be able to connect to server"
@@ -45,6 +48,7 @@ function Login() {
       setLoading(false);
     }
   }
+  
   return (
     <div className="w-full h-fit min-h-screen flex items-center justify-center relative overflow-hidden text-white">
       <img
@@ -110,3 +114,5 @@ function Login() {
   );
 }
 export default Login;
+
+

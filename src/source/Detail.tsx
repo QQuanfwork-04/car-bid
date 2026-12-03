@@ -1,14 +1,96 @@
+import { useEffect, useState } from "react";
 import Header from "./Header";
-import type {Cars} from './types'
+import type { CarListing } from "./types";
+import { Link, useParams } from "react-router-dom";
 
+const API_BASE_URL = "http://localhost:4000";
+const defaultImage =
+  "https://png.pngtree.com/png-vector/20231220/ourmid/pngtree-3d-car-white-blank-template-car-repair-icons-car-png-image_11299566.png";
 const Detail = () => {
- return (
+  const { id } = useParams<{ id: string }>();
+  const [car, setCar] = useState<CarListing | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    async function getIdCar() {
+      if (!id) {
+        setError("Car ID is not available.");
+        setLoading(false);
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/cars/${id}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("carbid_token")}`,
+          },
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.message || "Failed to fetch car data");
+        }
+        setCar(data);
+        console.log("Fetched car data:", data);
+      } catch (error) {
+        setError(
+          error instanceof Error ? error.message : "Failed to fetch car data",
+        );
+        console.log("Error: ", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    getIdCar();
+  }, [id]);
+  if (loading) return <div className="p-8">Đang tải thông tin xe...</div>;
+  if (error) return <div className="p-8 text-red-500">Lỗi: {error}</div>;
+  if (!car) return <div className="p-8">Không có dữ liệu xe.</div>;
+  return (
     <>
-    <Header />
-    <div className="breadcrums">
-
-    </div>
+      <Header />
+      <div className="w-full flex flex-col">
+        <div className="breadcrums text-left pl-[120px]">
+          <Link to="/">Home</Link> / <span>{car?.title}</span>
+        </div>
+        <div className="w-full flex pl-[120px]">
+          <div className="car-image flex w-fit justify-center items-center mt-[20px]">
+            <div className="flex flex-col justify-between items-start w-[200px]">
+              <div className="block border mb-2">
+                <img src={car.images[0] || defaultImage} alt={car.title} />
+              </div>
+              <div className="block border mb-2">
+                <img src={car.images[0] || defaultImage} alt={car.title} />
+              </div>
+              <div className="block border mb-2">
+                <img src={car.images[0] || defaultImage} alt={car.title} />
+              </div>
+            </div>
+            <div className="flex w-fit items-center h-fit justify-around">
+              <button>&#10094;</button>
+              <img
+                className="w-fit"
+                src={car.images[0] || defaultImage}
+                alt={car.title}
+              />
+              <button>&#10095;</button>
+            </div>
+          </div>
+          <div className="car-info text-black">
+            <div className="flex items-center justify-center w-[175px] h-[40px] border-2 border-gray-400 rounded-4xl">
+              <div className="live-dot w-[10px] h-[10px] bg-black rounded-[50%] inline-block mt-0.75 mr-0.5">
+                {" "}
+              </div>
+              <p className="uppercase text-[15px]">{car.tag}</p>
+            </div>
+            <div className="w-full mt-2 text-left">
+              <h2 className="mb-2">{car.title}</h2>
+              <p className="text-gray-400">{car.year}-{car.location.city},{car.location.state}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </>
- )
-}
+  );
+};
 export default Detail;
