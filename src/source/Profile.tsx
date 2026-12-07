@@ -9,6 +9,7 @@ const Profile = () => {
   const [location, setLocation] = useState({ city: "", state: "" });
   const [cars, setCars] = useState<[]>([]);
   const token = localStorage.getItem("carbid_token");
+  const [id, setId] = useState("");
   useEffect(() => {
     
     fetch(`${API_BASE_URL}/api/auth/me`, {
@@ -22,6 +23,7 @@ const Profile = () => {
         setName(data.name);
         setEmail(data.email);
         setLocation(data.location);
+        setId(data.id)
       })
       .catch((err) => console.error(err));
   }, []);
@@ -36,6 +38,7 @@ const Profile = () => {
         <p>FullName:{name}</p>
         <p>Email: {email}</p>
         <p>Location: {location.city}, {location.state}</p>
+        <p>Id: {id}</p>
         <button onClick={handleAdd}>
             + Add new car
         </button>
